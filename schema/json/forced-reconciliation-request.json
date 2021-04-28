@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/forced-reconciliation-request.json",
+  "title": "TAP Identity Match Forced Reconciliation Request",
+  "description": "Identity Match Forced Reconciliation Request",
+  "type": "object",
+  "properties": {
+    "sorAttributes": {
+      "description": "Attributes submitted by the System of Record to represent the subject",
+      "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/core-schema.json#/properties/mixed"
+    },
+    "referenceId": {
+      "description": "Match Reference Identifier",
+      "type": "string"
+    },
+    "matchRequest": {
+      "description": "Match Request Identifier identifying this transaction (required if provided in the Potential Match Response)",
+      "type": "string"
+    }
+  },
+  "required": [ "sorAttributes", "referenceId" ]
+}

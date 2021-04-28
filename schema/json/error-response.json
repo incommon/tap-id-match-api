@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/error-response.json",
+  "title": "TAP Identity Match Error Response",
+  "description": "Error with request",
+  "type": "object",
+  "properties": {
+    "error": {
+      "description": "Error",
+      "type": "string"
+    }
+  },
+  "required": [ "error" ]
+}

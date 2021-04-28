@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/join-record-request.json",
+  "title": "TAP Identity Match Join Record Request",
+  "description": "Identity Match Join Records Request",
+  "type": "object",
+  "properties": {
+    "referenceIds": {
+      "description": "Arroy of Reference Identifiers no deprecate",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "identifiers": {
+      "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/attribute-dictionary.json#/definitions/identifiers",
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "golden": {
+      "description": "Golden attributes, as maintained by the Identity Match engine",
+      "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/core-schema.json#/properties/mixed"
+    }
+  },
+  "required": [ "referenceIds" ]
+}

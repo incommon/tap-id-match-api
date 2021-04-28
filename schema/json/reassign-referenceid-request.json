@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/reassign-referenceid-request.json",
+  "title": "TAP Identity Match Reassign Reference Identifier Request",
+  "description": "Identity Match Reassign Reference Identifier Request",
+  "type": "object",
+  "properties": {
+    "referenceId": {
+      "description": "Match Reference Identifier",
+      "type": "string"
+    }
+  },
+  "required": [ "referenceId" ]
+}
