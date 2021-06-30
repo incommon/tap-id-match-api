@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/match-request-response.json",
+  "$id": "https://github.internet2.edu/api-schema/id-match-api/blob/draft/schema/json/match-request-response.json",
   "title": "TAP Identity Match Match Request Response",
   "description": "Match requests",
   "type": "object",
@@ -10,37 +10,8 @@
       "type": "object",
       "patternProperties": {
         "^[0-9]+$": {
-          "type": "object",
-          "properties": {
-            "attributes": {
-              "description": "An array of SoR records for this candidate",
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "record": {
-                    "description": "The attributes for this candidate as asserted by the System of Record",
-                    "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/core-schema.json#/properties/mixed"
-                  }
-                }
-              }
-            },
-            "referenceId": {
-              "description": "Match Reference Identifier, if assigned",
-              "type": "string"
-            },
-            "requestTime": {
-              "description": "Time request was submitted by the System of Record",
-              "type": "string",
-              "format": "date-time"
-            },
-            "resolutionTime": {
-              "description": "Time request was resolved by the Identity Match service",
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          "required": [ "attributes" ]
+          "description": "Attributes submitted by the System of Record to represent the subject",
+          "$ref": "https://github.internet2.edu/raw/api-schema/id-match-api/draft/schema/json/current-values-response.json"
         }
       },
       "additionalProperties": false

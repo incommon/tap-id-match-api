@@ -4,6 +4,7 @@ TAP Identity Match Protocol
 :Revision: v1.0.0
 :toc: macro
 :!toc-title:
+:toclevels: 3
 
 ****
 {revision} {date}
@@ -479,11 +480,14 @@ resolve the _Potential Matches_ response.
       "confidence":"85",
       "referenceId":"M219488003",
       "explanation":"Family name exact match, given name initial match",
-      "attributes":
+      "sorRecords":
       [
         {
-          "sor":"HRMS",
-          "record":{
+          "meta": {
+            "sorLabel":"Student",
+            "sorId":"089010023"
+          },
+          "sorAttributes":{
             "identifiers":[
               {
                 "type":"sor",
@@ -505,7 +509,10 @@ resolve the _Potential Matches_ response.
           }
         },
         {
-          "sor":"Alumni",
+          "meta": {
+            "sor":"Alumni",
+            "sorId":"A330-200"
+          },
           "record":{
             "identifiers":[
               {
@@ -542,11 +549,14 @@ resolve the _Potential Matches_ response.
     {
       "confidence":"71",
       "referenceId":"M523441767",
-      "attributes":
+      "sorRecords":
       [
         {
-          "sor":"guest",
-          "record": {
+          "meta":{
+            "sorLabel":"guest",
+            "sorId":"pl388"
+          },
+          "sorAttributes": {
             "identifiers":[
               {
                 "type":"sor",
@@ -586,29 +596,34 @@ resolve the _Potential Matches_ response.
     },
     {
       "referenceId":"new",
-      "attributes":
+      "sorRecords":
       [
         {
-          "sor":"SIS",
-          "identifiers":[
-            {
-              "type":"sor",
-              "identifier":"971194843"
-            }
-          ]
-          "names":[
-            {
-              "type":"official",
-              "given":"Pat",
-              "family":"Lee"
-            }
-          ],
-          "telephoneNumbers":[
-            {
-              "type":"mobile",
-              "number":"8185551234"
-            }
-          ]
+          "meta": {
+            "sorLabel":"SIS",
+            "sorId":"971194843"
+          },
+          "sorAttibutes":{
+            "identifiers":[
+              {
+                "type":"sor",
+                "identifier":"971194843"
+              }
+            ]
+            "names":[
+              {
+                "type":"official",
+                "given":"Pat",
+                "family":"Lee"
+              }
+            ],
+            "telephoneNumbers":[
+              {
+                "type":"mobile",
+                "number":"8185551234"
+              }
+            ]
+          }
         }
       ]
     }
@@ -1012,57 +1027,60 @@ GET /v1/matchRequests?status=pending
   {
     "1009":
     {
-      "attributes":
-        {
-          "sor":"SIS",
-          "identifiers":[
-            {
-              "type":"sor",
-              "identifier":"971194843"
-            }
-          ]
-          "names":[
-            {
-              "type":"official",
-              "given":"Pat",
-              "family":"Lee"
-            }
-          ],
-          "telephoneNumbers":[
-            {
-              "type":"mobile",
-              "number":"8185551234"
-            }
-          ]
-        },
-      "requestTime":"2013-06-08T11:23:37Z"
+      "meta": {
+        "requestTime":"2013-06-08T11:23:37Z",
+        "sorLabel":"SIS",
+        "sorId":"971194843"
+      },
+      "sorAttributes": {
+        "identifiers":[
+          {
+            "type":"sor",
+            "identifier":"971194843"
+          }
+        ]
+        "names":[
+          {
+            "type":"official",
+            "given":"Pat",
+            "family":"Lee"
+          }
+        ],
+        "telephoneNumbers":[
+          {
+            "type":"mobile",
+            "number":"8185551234"
+          }
+        ]
+      }
     },
     "1014":
     {
-      "attributes":
-        {
-          "sor":"HRMS",
-          "sorId":"914890374",
-          "identifiers":[
-            {
-              "type":"sor",
-              "identifier":"089010023"
-            },
-            {
-              "type":"network",
-              "identifier":"p5478"
-            }
-          ],
-          "names":[
-            {
-              "type":"official",
-              "given":"Richard",
-              "family":"Hess"
-            }
-          ],
-          "ou":"Biology"
-        },
-      "requestTime":"2013-06-08T11:23:37Z"
+      "meta": {
+        "requestTime":"2013-06-08T11:23:37Z",
+        "sorLabel":"HRMS",
+        "sorId":"914890374"
+      },
+      "sorAttributes": {
+        "identifiers":[
+          {
+            "type":"sor",
+            "identifier":"914890374"
+          },
+          {
+            "type":"network",
+            "identifier":"p5478"
+          }
+        ],
+        "names":[
+          {
+            "type":"official",
+            "given":"Richard",
+            "family":"Hess"
+          }
+        ],
+        "ou":"Biology"
+      }
     }
   }
 }
@@ -1096,7 +1114,7 @@ Choices`. If the match request has been resolved, the server responds with a
 
 |=====
 |*Request Method*  |`GET`
-|*Request Endpoint*|`/v1/matchRequests/<matchRequest>
+|*Request Endpoint*|`/v1/matchRequests/<matchRequest>``
 |*Request Body*    |_none_
 |*Response Codes*  a| * `200 OK`
                       * `403 Unauthorized`
@@ -1231,8 +1249,7 @@ v1.0.0
 * Initial release.
 * Changes from the https://spaces.at.internet2.edu/display/cifer/SOR-Registry+Strawman+ID+Match+API[ID Match API Strawman]:
 ** Removed `GET` option from Search Only Request.
-** _Potential Match Found_ candidate attributes moved to `record`.
-** Response format for _Current Values Request_ updated to include metadata.
-** Clarified _Request Pending Match_ response.
-** Removed options for returning identifiers and golden attributes in _Obtain
-   SOR Records_ response.
+** Improved consistency across _Current Values Response_, _Match Request 
+   Response_, and _Potential Match Found Response_ JSON documents.
+** Removed options for returning identifiers and golden attributes as separate
+   entities in _Obtain SOR Records_ response.

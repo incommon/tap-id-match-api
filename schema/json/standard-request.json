@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/standard-request.json",
+  "$id": "https://github.internet2.edu/api-schema/id-match-api/blob/draft/schema/json/standard-request.json",
   "title": "TAP Identity Match Standard Request",
   "description": "Standard Identity Match Request",
   "type": "object",
   "properties": {
     "sorAttributes": {
       "description": "Attributes submitted by the System of Record to represent the subject",
-      "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/core-schema.json#/properties/mixed"
+      "$ref": "https://github.internet2.edu/raw/api-schema/attribute-dictionary/blob/draft/schema/json/attribute-dictionary.json#/properties/mixed"
     }
   },
   "required": [ "sorAttributes" ]

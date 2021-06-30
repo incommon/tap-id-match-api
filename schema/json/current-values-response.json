@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/current-values-response.json",
+  "$id": "https://github.internet2.edu/api-schema/id-match-api/blob/draft/schema/json/current-values-response.json",
   "title": "TAP Identity Match Current Values Response",
   "description": "Current SoR values as known to the Identity Match engine",
   "type": "object",
@@ -8,6 +8,10 @@
     "meta": {
       "type": "object",
       "properties": {
+        "matchRequest": {
+          "description": "Match request identifier",
+          "type": "string"
+        },
         "referenceId": {
           "description": "Match Reference Identifier, if assigned",
           "type": "string"
@@ -21,14 +25,23 @@
           "description": "Time request was resolved by the Identity Match service",
           "type": "string",
           "format": "date-time"
+        },
+        "sorId": {
+          "description": "System of Record identifier for the match subject",
+          "type": "string"
+        },
+        "sorLabel": {
+          "description": "Requesting System of Record",
+          "type": "string"
         }
       },
       "required": [ "requestTime" ]
     },
     "sorAttributes": {
       "description": "Attributes submitted by the System of Record to represent the subject",
-      "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/core-schema.json#/properties/mixed"
-    }
+      "$ref": "https://github.internet2.edu/raw/api-schema/attribute-dictionary/blob/draft/schema/json/attribute-dictionary.json#/properties/mixed"
+    },
+    "additionalProperties": false
   },
   "required": [ "meta", "sorAttributes" ]
 }

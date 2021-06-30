@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/inventory-response.json",
+  "$id": "https://github.internet2.edu/api-schema/id-match-api/blob/draft/schema/json/inventory-response.json",
   "title": "TAP Identity Match Inventory of Requests Response",
   "description": "Inventory of SoR requests",
   "type": "object",

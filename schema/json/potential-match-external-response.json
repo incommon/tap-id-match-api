@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/potential-match-external-response.json",
+  "$id": "https://github.internet2.edu/api-schema/id-match-api/blob/draft/schema/json/potential-match-external-response.json",
   "title": "TAP Identity Match Potential Match (Externally Handled0) Response",
   "description": "Potential match(es) found for search request, but externally handled",
   "type": "object",

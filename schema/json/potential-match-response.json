@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2019-09/schema",
-  "$id": "https://github.internet2.edu/benno/id-match-api/tree/draft/schema/json/potential-match-response.json",
+  "$id": "https://github.internet2.edu/api-schema/id-match-api/blob/draft/schema/json/potential-match-response.json",
   "title": "TAP Identity Match Potential Match Found Response",
   "description": "Potential match(es) found for search request",
   "type": "object",
@@ -17,26 +17,9 @@
             "minimum": 1,
             "maximum": 100
           },
-          "referenceId": {
-            "description": "Match Reference Identifier, or the string 'new' to indicate the original request as a new record",
-            "type": "string"
-          },
           "explanation": {
             "description": "A human readable explanation as to why this candidate was returned, to provide guidance to an administrator reviewing the request",
             "type": "string"
-          },
-          "attributes": {
-            "description": "An array of SoR records for this candidate",
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "record": {
-                  "description": "The attributes for this candidate as asserted by the System of Record",
-                  "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/core-schema.json#/properties/mixed"
-                }
-              }
-            }
           },
           "golden": {
             "description": "The golden record for this candidate (for coordinated implementations); if present, attributes may be empty",
@@ -44,17 +27,30 @@
             "properties": {
               "record": {
                 "description": "The attributes for this candidate as asserted by the System of Record",
-                "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/core-schema.json#/properties/mixed"
+                "$ref": "https://github.internet2.edu/raw/api-schema/attribute-dictionary/blob/draft/schema/json/attribute-dictionary.json#/properties/mixed"
               }
             }
           },
           "identifiers": {
-            "$ref": "https://github.internet2.edu/benno/core-schema/tree/draft/schema/json/attribute-dictionary.json#/definitions/identifiers",
+            "$ref": "https://github.internet2.edu/raw/api-schema/attribute-dictionary/blob/draft/schema/json/attribute-dictionary.json#/definitions/identifiers",
             "minItems": 1,
             "uniqueItems": true
           },
+          "referenceId": {
+            "description": "Match Reference Identifier, if assigned",
+            "type": "string"
+          },
+          "sorRecords": {
+            "description": "An array of SOR records linked to this candidate",
+            "type": "array",
+            "items": {
+              "description": "Attributes submitted by the System of Record to represent the subject",
+              "$ref": "https://github.internet2.edu/raw/api-schema/id-match-api/draft/schema/json/current-values-response.json"
+            }
+          },
+          "additionalProperties": false
         },
-        "required": [ "referenceId", "attributes" ]
+        "required": [ "referenceId", "sorRecords" ]
       },
       "minItems": 1,
       "uniqueItems": true
