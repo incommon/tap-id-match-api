@@ -1114,7 +1114,7 @@ Choices`. If the match request has been resolved, the server responds with a
 
 |=====
 |*Request Method*  |`GET`
-|*Request Endpoint*|`/v1/matchRequests/<matchRequest>``
+|*Request Endpoint*|`/v1/matchRequests/<matchRequest>`
 |*Request Body*    |_none_
 |*Response Codes*  a| * `200 OK`
                       * `403 Unauthorized`
@@ -1142,7 +1142,7 @@ return `501 Not Implemented`.
 
 |=====
 |*Request Method*  |`GET`
-|*Request Endpoint*|`/v1/matchRequests?referenceId=<referenceId>
+|*Request Endpoint*|`/v1/matchRequests?referenceId=<referenceId>`
 |*Request Body*    |_none_
 |*Response Codes*  a| * `200 OK`
                       * `403 Unauthorized`
