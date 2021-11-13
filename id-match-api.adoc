@@ -137,10 +137,10 @@ referenceId
 +++++++++++
 The Reference Identifier is the unique identifier assigned by the Match Engine
 to each individual subject identified by the match algorithm. It is equivalent
-to the https://github.internet2.edu/internet2/core-schema/blob/draft/core-schema.adoc[TAP
-Core Schema] _identifier_ attribute with type _reference_, but this simplified
-representation is suitable in certain contexts where a structured representation
-does not make sense.
+to the https://github.internet2.edu/api-schema/attribute-dictionary/blob/draft/attribute-dictionary.adoc[TAP
+Attribute Dictionary] _identifier_ attribute with type _reference_, but this
+simplified representation is suitable in certain contexts where a structured
+representation does not make sense.
 |===========================================================================
 |*Plural*       |referenceIds
 |*Type*         |string
@@ -150,10 +150,10 @@ does not make sense.
 sorId
 +++++
 The SoR ID is the unique identifier used within the SoR for the candidate
-subject. It is equivalent to the https://github.internet2.edu/internet2/core-schema/blob/draft/core-schema.adoc[TAP
-Core Schema] _identifier_ attribute with type _sor_ or _sor-label_, but this
-simplified representation is suitable in certain contexts where a structured
-representation does not make sense.
+subject. It is equivalent to the https://github.internet2.edu/api-schema/attribute-dictionary/blob/draft/attribute-dictionary.adoc[TAP
+Attribute Dictionary] _identifier_ attribute with type _sor_ or _sor-label_, but
+this simplified representation is suitable in certain contexts where a
+structured representation does not make sense.
 |===========================================================================
 |*Plural*       |sorIds
 |*Type*         |string
@@ -180,11 +180,12 @@ a salted-hashed or alternate identifier is recommended.
 
 Core Schema Attributes
 ^^^^^^^^^^^^^^^^^^^^^^
-The Identity Match API uses the https://github.internet2.edu/internet2/core-schema/blob/draft/json-representation.adoc[Core Schema JSON Representation]
-(CS-JSON) as the basis for transportation of attributes. By default, all
-attributes support multiple values in transport, and therefore the _Complex
-Attribute With Multiple Values_ or _Simple Attribute With Multiple Values_
-representations are used unless otherwise noted. The exceptions are
+The Identity Match API uses the https://github.internet2.edu/api-schema/attribute-dictionary/blob/draft/json-representation.adoc[Attribute
+Dictionary JSON Representation] (CS-JSON) as the basis for transportation of
+attributes. By default, all attributes support multiple values in transport, and
+therefore the _Complex Attribute With Multiple Values_ or _Simple Attribute With
+Multiple Values_ representations are used unless otherwise noted. The exceptions
+are
 
 * dateOfBirth
 * gender
@@ -195,9 +196,9 @@ representations are used unless otherwise noted. The exceptions are
 
 These exceptions are represented using the _Simple Attribute_ format.
 
-Any attributes defined in the https://github.internet2.edu/internet2/core-schema/blob/draft/core-schema.adoc[Core Schema]
-are permitted in Identity Match requests. However, the following list is likely
-to represent the most common attributes:
+Any attributes defined in the https://github.internet2.edu/api-schema/attribute-dictionary/blob/draft/attribute-dictionary.adoc[TAP
+Attribute Dictionary] are permitted in Identity Match requests. However, the
+following list is likely to represent the most common attributes:
 
 * identifier/sor (sorId, provided in the URL)
 * address
@@ -1235,10 +1236,10 @@ PUT /v1/people/sis/971194843
 
 References
 ----------
-. https://github.internet2.edu/internet2/core-schema/blob/draft/attribute-dictionary.adoc[TAP
+. https://github.internet2.edu/api-schema/attribute-dictionary/blob/draft/attribute-dictionary.adoc[TAP
   Attribute Dictionary]
-. https://github.internet2.edu/internet2/core-schema/blob/draft/json-representation.adoc[CS-JSON
-  Representation]
+. https://github.internet2.edu/api-schema/attribute-dictionary/blob/draft/json-representation.adoc[Attribute
+  Dictionary JSON Representation] (CS JSON)
 . https://tools.ietf.org/html/rfc3986[RFC 3986] Uniform Resource Identifier
   (URI): Generic Syntax
 
